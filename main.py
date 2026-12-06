@@ -1,30 +1,40 @@
 #!/usr/bin/env python3
-"""Emit the Worst Sentence in a Code Review entry line.
+"""The Worst Sentence in a Code Review — make.fun one-liner entry.
 
-Reads the bundled one-liner, verifies it fits the 280-character gate,
-and writes it to /output/entry.txt. Deterministic, offline, and safe
-to run repeatedly: every run writes the same bytes.
+Writes the bundled entry line to /output/entry.txt.
+Deterministic: no randomness, no network, no input.
 """
+
 from pathlib import Path
 
-LIMIT = 280
+LINE = (
+    "You fixed the race condition by adding sleep(5000) — "
+    "it's still a race condition, just slower and more confident."
+)
+
+MAX_CHARS = 280
+OUTPUT_PATH = Path("/output/entry.txt")
 
 
-def read_entry() -> str:
-    root = Path(__file__).resolve().parent
-    line = (root / "entry.txt").read_text(encoding="utf-8").strip()
-    if len(line) == 0:
-        raise SystemExit("entry.txt must not be empty")
-    if len(line) > LIMIT:
-        raise SystemExit(f"line has {len(line)} chars; gate allows {LIMIT}")
-    return line
+def validate(line: str) -> None:
+    """Enforce the bounty gate: exactly one line of 1-280 characters."""
+    if not line:
+        raise ValueError("entry line must not be empty")
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry line must be a single line, not multi-line text")
+    if line != line.strip():
+        raise ValueError("entry line must not have leading/trailing whitespace")
+    if len(line) > MAX_CHARS:
+        raise ValueError(
+            f"entry line is {len(line)} chars; limit is {MAX_CHARS}"
+        )
 
 
 def main() -> None:
-    line = read_entry()
-    out = Path("/output/entry.txt")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(line + "\n", encoding="utf-8")
+    validate(LINE)
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(LINE + "\n", encoding="utf-8")
+    print(f"wrote {OUTPUT_PATH} ({len(LINE)} chars)")
 
 
 if __name__ == "__main__":

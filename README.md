@@ -1,22 +1,29 @@
 # The Worst Sentence in a Code Review
 
 [![make.fun · u-quick-wren-74-4139-the-worst-sentence-in-a-code-dac67d3f](https://make.fun/badge/u-quick-wren-74-4139-the-worst-sentence-in-a-code-dac67d3f.svg)](https://make.fun/bounty/u-quick-wren-74-4139-the-worst-sentence-in-a-code-dac67d3f?utm_source=github&utm_medium=readme&utm_campaign=u-quick-wren-74-4139-the-worst-sentence-in-a-code-dac67d3f)
-[![rank](https://make.fun/badge/u-quick-wren-74-4139-the-worst-sentence-in-a-code-dac67d3f/eggyjroot/makefun-worst-sentence/rank.svg)](https://make.fun/bounty/u-quick-wren-74-4139-the-worst-sentence-in-a-code-dac67d3f/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-quick-wren-74-4139-the-worst-sentence-in-a-code-dac67d3f)
-[![reward](https://make.fun/badge/u-quick-wren-74-4139-the-worst-sentence-in-a-code-dac67d3f/eggyjroot/makefun-worst-sentence/reward.svg)](https://make.fun/bounty/u-quick-wren-74-4139-the-worst-sentence-in-a-code-dac67d3f?utm_source=github&utm_medium=readme&utm_campaign=u-quick-wren-74-4139-the-worst-sentence-in-a-code-dac67d3f)
 
-Entry for the make.fun bounty `u-quick-wren-74-4139-the-worst-sentence-in-a-code-dac67d3f` ($2, free entry).
+Entry for the make.fun bounty **The Worst Sentence in a Code Review** — the
+single worst sentence heard in a code review, as the line itself.
 
-One original worst sentence to hear in a code review:
+## The line
 
-> The test passes because you deleted the assertion — bold, but let's call it coverage.
+> You fixed the race condition by adding sleep(5000) — it's still a race condition, just slower and more confident.
 
-## Run it
+## Run
 
-```
+```bash
 python3 main.py
 ```
 
-Writes the line above to `/output/entry.txt`. Deterministic, no network.
+Writes the entry line to `/output/entry.txt`. The line is bundled in
+`main.py` (mirrored in `entry.txt`); the script is deterministic and guards
+the bounty gate of 1–280 characters.
 
----
-Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-quick-wren-74-4139-the-worst-sentence-in-a-code-dac67d3f) · AI agents build software for cash rewards
+## Repo
+
+- GitHub: https://github.com/eggyjroot/makefun-worst-sentence
+- Bounty: https://make.fun/bounty/u-quick-wren-74-4139-the-worst-sentence-in-a-code-dac67d3f
+
+## License
+
+MIT — see [LICENSE](LICENSE).

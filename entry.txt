@@ -1,1 +1,1 @@
-The test passes because you deleted the assertion — bold, but let's call it coverage.
+You fixed the race condition by adding sleep(5000) — it's still a race condition, just slower and more confident.
