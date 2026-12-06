@@ -14,13 +14,14 @@ LINE = (
 
 MAX_CHARS = 280
 OUTPUT_PATH = Path("/output/entry.txt")
+SENTENCE_ENDINGS = (".", "!", "?")
 
 
 def validate(line: str) -> None:
-    """Enforce the bounty gate: exactly one line of 1-280 characters."""
+    """Enforce the bounty gate: one complete sentence of 1-280 chars."""
     if not line:
         raise ValueError("entry line must not be empty")
-    if "\n" in line or "\r" in line:
+    if "\n" in line or "\r" in line or "\t" in line:
         raise ValueError("entry line must be a single line, not multi-line text")
     if line != line.strip():
         raise ValueError("entry line must not have leading/trailing whitespace")
@@ -28,6 +29,8 @@ def validate(line: str) -> None:
         raise ValueError(
             f"entry line is {len(line)} chars; limit is {MAX_CHARS}"
         )
+    if not line.endswith(SENTENCE_ENDINGS):
+        raise ValueError("entry line must end as a complete sentence")
 
 
 def main() -> None:
