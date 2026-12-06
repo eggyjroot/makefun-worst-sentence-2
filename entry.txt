@@ -1,0 +1,1 @@
+The test passes because you deleted the assertion — bold, but let's call it coverage.
