@@ -7,10 +7,7 @@ Deterministic: no randomness, no network, no input.
 
 from pathlib import Path
 
-LINE = (
-    "You fixed the race condition by adding sleep(5000) — "
-    "it's still a race condition, just slower and more confident."
-)
+LINE = "This passes all 214 tests, which is exactly how I know you deleted the failing one."
 
 MAX_CHARS = 280
 OUTPUT_PATH = Path("/output/entry.txt")

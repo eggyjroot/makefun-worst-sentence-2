@@ -9,7 +9,7 @@ single worst sentence heard in a code review, as the line itself.
 
 ## The line
 
-> You fixed the race condition by adding sleep(5000) — it's still a race condition, just slower and more confident.
+> This passes all 214 tests, which is exactly how I know you deleted the failing one.
 
 ## Run
 
